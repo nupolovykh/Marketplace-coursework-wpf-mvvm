@@ -63,9 +63,15 @@ updates:
     # rather than by update-type so that 8 -> 9 still lands. Lift it when the
     # projects retarget; Extensions 10.x is unaffected because it still ships
     # net8.0.
+    #
+    # Extensions 11.0.0 restores and builds with a warning, but the host does not
+    # start on net8.0: HostBuilder.Build() throws PlatformNotSupportedException,
+    # "EventLog access is not supported on this platform" (#76, all 12 screens).
     ignore:
       - dependency-name: "Microsoft.EntityFrameworkCore*"
         versions: [">= 10.0.0"]
+      - dependency-name: "Microsoft.Extensions.*"
+        versions: [">= 11.0.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
